@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Neutrals - Dark Mode (Default) */
+    --nv-slate-950: #08090d;
+    --nv-slate-900: #0c0e14;
+    --nv-slate-800: #151821;
+    --nv-slate-700: #232733;
+    --nv-slate-400: #94a3b8;
+    --nv-slate-100: #f8fafc;
+
+    /* Theme-aware variables */
+    --bg-primary: var(--nv-slate-950);
+    --bg-secondary: var(--nv-slate-900);
+    --bg-card: rgba(21, 24, 33, 0.7);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(99, 102, 241, 0.4);
+    --text-primary: var(--nv-slate-100);
+    --text-secondary: var(--nv-slate-400);
+
+    /* Selected Accent Profile: Default to Cyber Indigo */
+    --accent-glow-start: #6366f1;
+    --accent-glow-end: #a855f7;
+    
+    --font-heading: 'Outfit', 'Satoshi', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+
+    /* Animation Timings */
+    --ease-micro: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-micro: 0.2s;
+    --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+    --duration-standard: 0.4s;
+  }
+
+  html.light {
+    --nv-light-50: #fafafa;
+    --nv-light-100: #f4f4f5;
+    --nv-light-200: #e4e4e7;
+    --nv-light-500: #71717a;
+    --nv-light-900: #09090b;
+
+    --bg-primary: var(--nv-light-50);
+    --bg-secondary: var(--nv-light-100);
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(99, 102, 241, 0.4);
+    --text-primary: var(--nv-light-900);
+    --text-secondary: var(--nv-light-500);
+
+    /* Selected Accent Profile: Default to Cyber Indigo */
+    --accent-glow-start: #4f46e5;
+    --accent-glow-end: #9333ea;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+  }
+}
+
+/* Accent profiles styling */
+.accent-indigo {
+  --accent-glow-start: #6366f1;
+  --accent-glow-end: #a855f7;
+}
+
+.accent-teal {
+  --accent-glow-start: #06b6d4;
+  --accent-glow-end: #3b82f6;
+}
+
+.accent-amber {
+  --accent-glow-start: #f59e0b;
+  --accent-glow-end: #e11d48;
+}
+
+.accent-pink {
+  --accent-glow-start: #ec4899;
+  --accent-glow-end: #8b5cf6;
+}
+
+/* Premium Matte Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Lenis Smooth Scroll Overrides */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom Premium Utilities */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+}
+
+.glass-panel-hover {
+  transition: all var(--duration-standard) var(--ease-micro);
+}
+.glass-panel-hover:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px -10px rgba(99, 102, 241, 0.2);
+  transform: translateY(-3px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-glow-start) 0%, var(--accent-glow-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+html.light .bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}

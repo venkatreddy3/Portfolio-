@@ -1,12 +1,35 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
+    
+    <!-- Primary Meta Tags -->
+    <title>Senior Staff Software Engineer & UI Architect | Developer Portfolio</title>
+    <meta name="title" content="Senior Staff Software Engineer & UI Architect | Developer Portfolio" />
+    <meta name="description" content="Portfolio of a Senior Staff Software Engineer & UI Architect specializing in React 19, Node.js, GSAP, Framer Motion, Lenis, and scalable cloud architectures." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Prevent FOUC Flash of Unstyled Theme -->
+    <script>
+      (function () {
+        const theme = localStorage.getItem('portfolio_theme');
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body>
+  <body class="bg-primary text-secondary font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
