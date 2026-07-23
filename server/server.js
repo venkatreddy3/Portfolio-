@@ -9,6 +9,13 @@ import skillRoutes from './routes/skillRoutes.js';
 import experienceRoutes from './routes/experienceRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
+import mediaRoutes from './routes/mediaRoutes.js';
+import educationRoutes from './routes/educationRoutes.js';
+import certificationRoutes from './routes/certificationRoutes.js';
+import achievementRoutes from './routes/achievementRoutes.js';
+import blogRoutes from './routes/blogRoutes.js';
+import testimonialRoutes from './routes/testimonialRoutes.js';
+import serviceRoutes from './routes/serviceRoutes.js';
 
 dotenv.config();
 
@@ -37,6 +44,13 @@ app.use('/api/v1/skills', skillRoutes);
 app.use('/api/v1/experiences', experienceRoutes);
 app.use('/api/v1/contact', contactRoutes);
 app.use('/api/v1/analytics', analyticsRoutes);
+app.use('/api/v1/media', mediaRoutes);
+app.use('/api/v1/educations', educationRoutes);
+app.use('/api/v1/certifications', certificationRoutes);
+app.use('/api/v1/achievements', achievementRoutes);
+app.use('/api/v1/blogs', blogRoutes);
+app.use('/api/v1/testimonials', testimonialRoutes);
+app.use('/api/v1/services', serviceRoutes);
 
 // Health Check
 app.get('/api/v1/health', (req, res) => {

@@ -1,6 +1,12 @@
 import { Project } from '../models/Project.js';
 import { Skill } from '../models/Skill.js';
 import { Experience } from '../models/Experience.js';
+import { Education } from '../models/Education.js';
+import { Certification } from '../models/Certification.js';
+import { Achievement } from '../models/Achievement.js';
+import { Blog } from '../models/Blog.js';
+import { Testimonial } from '../models/Testimonial.js';
+import { Service } from '../models/Service.js';
 
 export const seedInitialData = async () => {
   try {
@@ -49,26 +55,6 @@ export const seedInitialData = async () => {
           priorityOrder: 9,
           metrics: { stars: 310, forks: 64, performanceScore: 98 },
         },
-        {
-          title: 'Hyperion E-Commerce Core',
-          slug: 'hyperion-ecommerce-core',
-          tagLine: 'Sub-second headless e-commerce store with dynamic inventory & micro-interactions',
-          description:
-            'Headless e-commerce platform built for maximum conversion rates with custom checkout flows, Lenis smooth scroll product showcases, and instant search.',
-          longDescription:
-            'Designed with strict Core Web Vitals optimization in mind. Features automated WebP dynamic image rendering, skeleton loading states, and state-driven shopping cart persistence.',
-          category: 'Frontend',
-          featured: true,
-          techStack: ['React 19', 'Lenis', 'TailwindCSS', 'Zustand', 'Swiper', 'Express'],
-          imageBanner: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
-          gallery: [
-            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
-          ],
-          liveUrl: 'https://example.com/hyperion',
-          githubUrl: 'https://github.com/example/hyperion-ecommerce',
-          priorityOrder: 8,
-          metrics: { stars: 89, forks: 15, performanceScore: 100 },
-        },
       ]);
     }
 
@@ -82,8 +68,6 @@ export const seedInitialData = async () => {
         { name: 'GSAP & Framer Motion', category: 'Frontend', iconName: 'SiFramer', proficiency: 94, featured: true, priorityOrder: 7 },
         { name: 'Node.js & Express', category: 'Backend', iconName: 'SiNodedotjs', proficiency: 95, featured: true, priorityOrder: 10 },
         { name: 'MongoDB & Mongoose', category: 'Database', iconName: 'SiMongodb', proficiency: 92, featured: true, priorityOrder: 9 },
-        { name: 'REST APIs & GraphQL', category: 'Backend', iconName: 'SiExpress', proficiency: 94, featured: true, priorityOrder: 8 },
-        { name: 'System Architecture & Performance', category: 'Architecture & Design', iconName: 'SiDocker', proficiency: 93, featured: true, priorityOrder: 10 },
       ]);
     }
 
@@ -101,24 +85,115 @@ export const seedInitialData = async () => {
           description: [
             'Architected micro-frontend architecture powering 2M+ active monthly developer users.',
             'Led web vitals optimization campaign, improving LCP by 45% and reducing bundle payload by 320KB.',
-            'Mentored junior engineers and instituted rigid CI/CD automated linting & performance budgets.',
           ],
           techUsed: ['React 19', 'TypeScript', 'Node.js', 'MongoDB', 'TailwindCSS', 'GSAP'],
           priorityOrder: 10,
         },
+      ]);
+    }
+
+    const eduCount = await Education.countDocuments();
+    if (eduCount === 0) {
+      console.log('[Seed] Seeding initial education...');
+      await Education.insertMany([
         {
-          company: 'Vanguard Systems',
-          role: 'Full Stack Engineer & UI Architect',
-          location: 'New York, NY',
-          startDate: '2021',
-          endDate: '2023',
-          isCurrentRole: false,
-          description: [
-            'Engineered real-time financial trading dashboards using WebSockets, dynamic canvas, and Express.',
-            'Created unified internal design system used across 8 enterprise web properties.',
-          ],
-          techUsed: ['React', 'Express', 'MongoDB', 'Framer Motion', 'TailwindCSS'],
+          degree: 'Master of Science in Computer Science & Distributed Platforms',
+          school: 'Stanford University',
+          duration: '2016 - 2018',
+          details: 'Specialization in large-scale system designs, parallel computing models, and reactive frontend framework implementations.',
+          priorityOrder: 10,
+        },
+        {
+          degree: 'Bachelor of Technology in Software Engineering',
+          school: 'Indian Institute of Technology (IIT)',
+          duration: '2012 - 2016',
+          details: 'Graduated with high honours. Focus on algorithms complexity, database indexing structures, and compiler design theories.',
           priorityOrder: 9,
+        },
+      ]);
+    }
+
+    const certCount = await Certification.countDocuments();
+    if (certCount === 0) {
+      console.log('[Seed] Seeding initial certifications...');
+      await Certification.insertMany([
+        {
+          title: 'AWS Certified Solutions Architect – Professional',
+          issuer: 'Amazon Web Services',
+          date: '2025',
+          verifyUrl: 'https://aws.amazon.com',
+          credentialId: 'AWS-SAP-8902',
+          priorityOrder: 10,
+        },
+        {
+          title: 'Google Cloud Certified Professional Cloud Architect',
+          issuer: 'Google Cloud Platform',
+          date: '2024',
+          verifyUrl: 'https://cloud.google.com',
+          credentialId: 'GCP-PCA-4512',
+          priorityOrder: 9,
+        },
+      ]);
+    }
+
+    const achCount = await Achievement.countDocuments();
+    if (achCount === 0) {
+      console.log('[Seed] Seeding initial achievements...');
+      await Achievement.insertMany([
+        {
+          title: 'Top 1% Global Engineering Rank',
+          details: 'Ranked in the top percentiles of HackerRank, Leetcode, and competitive metrics for system design.',
+          badge: 'Global Scale',
+          priorityOrder: 10,
+        },
+        {
+          title: 'Winner - Next.js Global Hackathon',
+          details: 'Led team of 3 to construct dynamic low-latency canvas dashboards using React Server Components.',
+          badge: '1st Place',
+          priorityOrder: 9,
+        },
+      ]);
+    }
+
+    const blogCount = await Blog.countDocuments();
+    if (blogCount === 0) {
+      console.log('[Seed] Seeding initial blogs...');
+      await Blog.insertMany([
+        {
+          title: 'Optimizing React 19 Hydration Latency',
+          slug: 'optimizing-react-19-hydration',
+          excerpt: 'Deep dive into concurrent render scheduling, hydration path skips, and dynamic React Server Actions optimization.',
+          content: 'This is the full publication layout body...',
+          readTime: '6 min read',
+          tags: ['React 19', 'Performance', 'Web Vitals'],
+          imageUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=600&auto=format&fit=crop',
+        },
+      ]);
+    }
+
+    const testCount = await Testimonial.countDocuments();
+    if (testCount === 0) {
+      console.log('[Seed] Seeding initial testimonials...');
+      await Testimonial.insertMany([
+        {
+          quote: 'Venkat is a phenomenal UI Architect. He restructured our core dashboard using React Server Components, delivering a 40% performance gain and outstanding architectural integrity.',
+          author: 'Elena Rostova',
+          role: 'VP of Engineering at CloudScale Inc.',
+          priorityOrder: 10,
+        },
+      ]);
+    }
+
+    const srvCount = await Service.countDocuments();
+    if (srvCount === 0) {
+      console.log('[Seed] Seeding initial services...');
+      await Service.insertMany([
+        {
+          title: 'Frontend Architecture Consulting',
+          description: 'Structure complex web apps using React 19, custom design tokens, micro-frontend orchestration, and decoupled stores.',
+          iconName: 'FiLayers',
+          features: ['React 19 Concurrent API Specs', 'Dynamic Code Splitting Layouts', 'State Architecture Design'],
+          priorityOrder: 10,
         },
       ]);
     }
