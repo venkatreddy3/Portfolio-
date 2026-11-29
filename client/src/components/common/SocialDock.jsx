@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail, FiFileText, FiArrowUp } from 'react-icons/fi';
+import { PROFILE } from '../../data/profile';
 
 const DOCK_ITEMS = [
-  { icon: <FiGithub className="w-5 h-5" />, label: 'GitHub', href: 'https://github.com' },
-  { icon: <FiLinkedin className="w-5 h-5" />, label: 'LinkedIn', href: 'https://linkedin.com' },
-  { icon: <FiMail className="w-5 h-5" />, label: 'Email', href: 'mailto:contact@venkatreddy.dev' },
+  { icon: <FiGithub className="w-5 h-5" />, label: 'GitHub', href: PROFILE.github },
+  { icon: <FiLinkedin className="w-5 h-5" />, label: 'LinkedIn', href: PROFILE.linkedin },
+  { icon: <FiMail className="w-5 h-5" />, label: 'Email', href: `mailto:${PROFILE.email}` },
   { icon: <FiFileText className="w-5 h-5" />, label: 'Resume', href: '#resume' },
 ];
 

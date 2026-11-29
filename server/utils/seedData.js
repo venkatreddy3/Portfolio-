@@ -8,196 +8,173 @@ import { Blog } from '../models/Blog.js';
 import { Testimonial } from '../models/Testimonial.js';
 import { Service } from '../models/Service.js';
 
+// Content mirrors client/src/data/profile.js (taken from Venkatreddy_cv.pdf).
+// Seeding only runs for empty collections. To replace old data, run: npm run reseed
+
+const PROJECTS = [
+  {
+    title: 'AI-Assisted Expense Tracker',
+    slug: 'ai-expense-tracker',
+    tagLine: 'Auto-captures transactions from SMS/UPI notifications and turns them into savings insights',
+    description:
+      'An expense tracker that automatically captures transactions from SMS and UPI notifications, with one-tap categorization and real-time budget tracking.',
+    longDescription:
+      'Built an AI-assisted expense tracker that auto-captures transactions from SMS/UPI notifications, with one-tap categorization, real-time budget tracking, and LLM-generated savings insights via Firebase Cloud Functions and Ollama.',
+    category: 'AI/ML',
+    featured: true,
+    techStack: ['Firebase', 'Cloud Functions', 'Ollama', 'LLM Integration', 'Data Categorization'],
+    imageBanner: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop',
+    gallery: [],
+    liveUrl: '',
+    githubUrl: 'https://github.com/venkatreddy3',
+    priorityOrder: 10,
+  },
+  {
+    title: 'Student Companion App',
+    slug: 'student-companion-app',
+    tagLine: 'Connecting college students across Hyderabad through community, AI support and meetups',
+    description:
+      'A platform to connect college students across Hyderabad with community interaction, AI chatbot support and offline meetups.',
+    longDescription:
+      'Built a platform to connect college students across Hyderabad with features like community interaction, AI chatbot support, and offline meetups to improve student engagement and well-being.',
+    category: 'Full Stack',
+    featured: true,
+    techStack: ['AI Chatbot', 'Community Features', 'UI/UX'],
+    imageBanner: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop',
+    gallery: [],
+    liveUrl: '',
+    githubUrl: 'https://github.com/venkatreddy3',
+    priorityOrder: 9,
+  },
+];
+
+const SKILL_GROUPS = [
+  { category: 'Programming', items: ['Python', 'Go', 'Java', 'C', 'JavaScript'] },
+  { category: 'Data & ML', items: ['SQL', 'Pandas', 'NumPy', 'Machine Learning Fundamentals', 'LLM Integration (Ollama)'] },
+  { category: 'Frameworks & Tools', items: ['Flutter', 'Firebase', 'Git', 'GitHub', 'VS Code', 'Chart.js'] },
+  { category: 'Web Technologies', items: ['HTML', 'CSS', 'JavaScript'] },
+  { category: 'Core Concepts', items: ['OOP', 'Data Structures (Basics)', 'UI/UX Basics', 'Technical Documentation'] },
+  { category: 'Soft Skills', items: ['Problem Solving', 'Communication', 'Teamwork', 'Time Management', 'Quick Learner'] },
+];
+
+const SKILLS = SKILL_GROUPS.flatMap((group) =>
+  group.items.map((name, idx) => ({
+    name,
+    category: group.category,
+    featured: true,
+    priorityOrder: group.items.length - idx,
+  }))
+);
+
+const EXPERIENCES = [
+  {
+    company: 'Emertxe',
+    role: 'Internet of Things (IoT) Intern',
+    location: '',
+    startDate: 'Mar 2026',
+    endDate: 'Apr 2026',
+    isCurrentRole: false,
+    description: [
+      'Hands-on with C and microcontroller programming.',
+      'Built an IoT project following the software development life cycle (SDLC).',
+    ],
+    techUsed: ['C', 'Microcontrollers', 'IoT', 'SDLC'],
+    priorityOrder: 10,
+  },
+];
+
+const EDUCATION = [
+  {
+    degree: 'Bachelor of Technology – Computer Science Engineering (AI & ML)',
+    school: 'Vardhaman College of Engineering',
+    duration: '2024 – 2028',
+    details: 'Currently pursuing.',
+    priorityOrder: 10,
+  },
+  {
+    degree: 'Intermediate (MPC)',
+    school: 'Narayana Junior College, Hyderabad',
+    duration: '2022 – 2024',
+    details: 'Mathematics, Physics and Chemistry.',
+    priorityOrder: 9,
+  },
+  {
+    degree: 'Secondary School (Class II – X)',
+    school: 'Sri Chaitanya School, Telangana',
+    duration: '2013 – 2022',
+    details: '',
+    priorityOrder: 8,
+  },
+];
+
+const CERTIFICATIONS = [
+  { title: 'Software Engineer Intern', issuer: 'HackerRank', date: '', priorityOrder: 10 },
+  { title: 'Blockchain 101', issuer: 'OnWingspan', date: 'Jan 2026', priorityOrder: 9 },
+  { title: 'HTML & CSS', issuer: 'Vardhaman College of Engineering', date: '', priorityOrder: 8 },
+  { title: 'Advanced Data Structures', issuer: 'Vardhaman College of Engineering', date: '', priorityOrder: 7 },
+];
+
+const INTERESTS = [
+  { title: 'Artificial Intelligence & Machine Learning', details: 'Agentic AI systems that reason, plan and act on data autonomously.', badge: 'Interest', priorityOrder: 10 },
+  { title: 'Data Analytics', details: 'Turning raw, messy data into structured pipelines and clear insights.', badge: 'Interest', priorityOrder: 9 },
+  { title: 'Software Development & Full Stack', details: 'Building practical, user-focused apps end to end.', badge: 'Interest', priorityOrder: 8 },
+  { title: 'Data Structures & Problem Solving', details: 'Strengthening fundamentals through practice and coursework.', badge: 'Interest', priorityOrder: 7 },
+  { title: 'Blockchain & Emerging Technologies', details: 'Exploring new platforms and how they can be applied.', badge: 'Interest', priorityOrder: 6 },
+];
+
+const FOCUS_AREAS = [
+  {
+    title: 'Data Analysis',
+    description: 'Cleaning, structuring and visualizing data to surface clear, actionable insights.',
+    iconName: 'FiLayers',
+    features: ['SQL, Pandas & NumPy', 'Data pipelines', 'Visualization with Chart.js'],
+    priorityOrder: 10,
+  },
+  {
+    title: 'AI / ML & LLM Integration',
+    description: 'Adding machine learning and local LLMs to real products to automate analysis.',
+    iconName: 'FiCpu',
+    features: ['ML fundamentals', 'LLM integration with Ollama', 'Agentic AI exploration'],
+    priorityOrder: 9,
+  },
+  {
+    title: 'App & Web Development',
+    description: 'Building user-focused mobile and web apps backed by cloud services.',
+    iconName: 'FiMonitor',
+    features: ['Flutter & Firebase', 'HTML, CSS & JavaScript', 'Git & GitHub workflow'],
+    priorityOrder: 8,
+  },
+];
+
+const seedIfEmpty = async (Model, label, docs) => {
+  if (!docs.length) return;
+  const count = await Model.countDocuments();
+  if (count === 0) {
+    console.log(`[Seed] Seeding ${label}...`);
+    await Model.insertMany(docs);
+  }
+};
+
 export const seedInitialData = async () => {
   try {
-    const projectCount = await Project.countDocuments();
-    if (projectCount === 0) {
-      console.log('[Seed] Seeding initial projects...');
-      await Project.insertMany([
-        {
-          title: 'Nexus Cloud Architecture Dashboard',
-          slug: 'nexus-cloud-dashboard',
-          tagLine: 'Real-time multi-cloud observability platform built with React 19, GSAP, and Node microservices',
-          description:
-            'A high-performance observability suite enabling engineers to visualize multi-cloud node topology, monitor real-time WebSocket metrics, and configure alert policies dynamically.',
-          longDescription:
-            'Nexus Cloud provides high-density telemetry visualization with custom WebGL graphs, interactive topology layout powered by GSAP, and sub-10ms metrics ingestion pipelines. Engineered with dynamic code splitting, custom memory caching layer, and optimized state management.',
-          category: 'Full Stack',
-          featured: true,
-          techStack: ['React 19', 'Node.js', 'Express', 'MongoDB', 'GSAP', 'TailwindCSS', 'WebSocket'],
-          imageBanner: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-          gallery: [
-            'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
-            'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1200&auto=format&fit=crop',
-          ],
-          liveUrl: 'https://example.com/nexus',
-          githubUrl: 'https://github.com/example/nexus-cloud',
-          priorityOrder: 10,
-          metrics: { stars: 142, forks: 28, performanceScore: 99 },
-        },
-        {
-          title: 'Aura AI - Generative Workspace Engine',
-          slug: 'aura-ai-workspace',
-          tagLine: 'AI-assisted collaborative workspace with real-time markdown streaming and dynamic canvas',
-          description:
-            'An intelligent productivity suite integrating LLM function calling, canvas-based node execution, and seamless dark mode glassmorphism interfaces.',
-          longDescription:
-            'Aura AI fuses Framer Motion layout animations with fluid responsive design to provide a frictionless workspace. Features streaming AI response buffers, indexedDB offline caching, and automated cloud sync.',
-          category: 'Full Stack',
-          featured: true,
-          techStack: ['React 19', 'Vite', 'TailwindCSS', 'Framer Motion', 'Zustand', 'MongoDB'],
-          imageBanner: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop',
-          gallery: [
-            'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop',
-          ],
-          liveUrl: 'https://example.com/aura',
-          githubUrl: 'https://github.com/example/aura-ai',
-          priorityOrder: 9,
-          metrics: { stars: 310, forks: 64, performanceScore: 98 },
-        },
-      ]);
-    }
-
-    const skillCount = await Skill.countDocuments();
-    if (skillCount === 0) {
-      console.log('[Seed] Seeding initial skills...');
-      await Skill.insertMany([
-        { name: 'React 19 / Next.js', category: 'Frontend', iconName: 'SiReact', proficiency: 98, featured: true, priorityOrder: 10 },
-        { name: 'JavaScript / TypeScript', category: 'Frontend', iconName: 'SiTypescript', proficiency: 96, featured: true, priorityOrder: 9 },
-        { name: 'TailwindCSS', category: 'Frontend', iconName: 'SiTailwindcss', proficiency: 98, featured: true, priorityOrder: 8 },
-        { name: 'GSAP & Framer Motion', category: 'Frontend', iconName: 'SiFramer', proficiency: 94, featured: true, priorityOrder: 7 },
-        { name: 'Node.js & Express', category: 'Backend', iconName: 'SiNodedotjs', proficiency: 95, featured: true, priorityOrder: 10 },
-        { name: 'MongoDB & Mongoose', category: 'Database', iconName: 'SiMongodb', proficiency: 92, featured: true, priorityOrder: 9 },
-      ]);
-    }
-
-    const expCount = await Experience.countDocuments();
-    if (expCount === 0) {
-      console.log('[Seed] Seeding initial experiences...');
-      await Experience.insertMany([
-        {
-          company: 'Apex Tech Solutions',
-          role: 'Senior Staff Software Engineer',
-          location: 'San Francisco, CA (Remote)',
-          startDate: '2023',
-          endDate: 'Present',
-          isCurrentRole: true,
-          description: [
-            'Architected micro-frontend architecture powering 2M+ active monthly developer users.',
-            'Led web vitals optimization campaign, improving LCP by 45% and reducing bundle payload by 320KB.',
-          ],
-          techUsed: ['React 19', 'TypeScript', 'Node.js', 'MongoDB', 'TailwindCSS', 'GSAP'],
-          priorityOrder: 10,
-        },
-      ]);
-    }
-
-    const eduCount = await Education.countDocuments();
-    if (eduCount === 0) {
-      console.log('[Seed] Seeding initial education...');
-      await Education.insertMany([
-        {
-          degree: 'Master of Science in Computer Science & Distributed Platforms',
-          school: 'Stanford University',
-          duration: '2016 - 2018',
-          details: 'Specialization in large-scale system designs, parallel computing models, and reactive frontend framework implementations.',
-          priorityOrder: 10,
-        },
-        {
-          degree: 'Bachelor of Technology in Software Engineering',
-          school: 'Indian Institute of Technology (IIT)',
-          duration: '2012 - 2016',
-          details: 'Graduated with high honours. Focus on algorithms complexity, database indexing structures, and compiler design theories.',
-          priorityOrder: 9,
-        },
-      ]);
-    }
-
-    const certCount = await Certification.countDocuments();
-    if (certCount === 0) {
-      console.log('[Seed] Seeding initial certifications...');
-      await Certification.insertMany([
-        {
-          title: 'AWS Certified Solutions Architect – Professional',
-          issuer: 'Amazon Web Services',
-          date: '2025',
-          verifyUrl: 'https://aws.amazon.com',
-          credentialId: 'AWS-SAP-8902',
-          priorityOrder: 10,
-        },
-        {
-          title: 'Google Cloud Certified Professional Cloud Architect',
-          issuer: 'Google Cloud Platform',
-          date: '2024',
-          verifyUrl: 'https://cloud.google.com',
-          credentialId: 'GCP-PCA-4512',
-          priorityOrder: 9,
-        },
-      ]);
-    }
-
-    const achCount = await Achievement.countDocuments();
-    if (achCount === 0) {
-      console.log('[Seed] Seeding initial achievements...');
-      await Achievement.insertMany([
-        {
-          title: 'Top 1% Global Engineering Rank',
-          details: 'Ranked in the top percentiles of HackerRank, Leetcode, and competitive metrics for system design.',
-          badge: 'Global Scale',
-          priorityOrder: 10,
-        },
-        {
-          title: 'Winner - Next.js Global Hackathon',
-          details: 'Led team of 3 to construct dynamic low-latency canvas dashboards using React Server Components.',
-          badge: '1st Place',
-          priorityOrder: 9,
-        },
-      ]);
-    }
-
-    const blogCount = await Blog.countDocuments();
-    if (blogCount === 0) {
-      console.log('[Seed] Seeding initial blogs...');
-      await Blog.insertMany([
-        {
-          title: 'Optimizing React 19 Hydration Latency',
-          slug: 'optimizing-react-19-hydration',
-          excerpt: 'Deep dive into concurrent render scheduling, hydration path skips, and dynamic React Server Actions optimization.',
-          content: 'This is the full publication layout body...',
-          readTime: '6 min read',
-          tags: ['React 19', 'Performance', 'Web Vitals'],
-          imageUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=600&auto=format&fit=crop',
-        },
-      ]);
-    }
-
-    const testCount = await Testimonial.countDocuments();
-    if (testCount === 0) {
-      console.log('[Seed] Seeding initial testimonials...');
-      await Testimonial.insertMany([
-        {
-          quote: 'Venkat is a phenomenal UI Architect. He restructured our core dashboard using React Server Components, delivering a 40% performance gain and outstanding architectural integrity.',
-          author: 'Elena Rostova',
-          role: 'VP of Engineering at CloudScale Inc.',
-          priorityOrder: 10,
-        },
-      ]);
-    }
-
-    const srvCount = await Service.countDocuments();
-    if (srvCount === 0) {
-      console.log('[Seed] Seeding initial services...');
-      await Service.insertMany([
-        {
-          title: 'Frontend Architecture Consulting',
-          description: 'Structure complex web apps using React 19, custom design tokens, micro-frontend orchestration, and decoupled stores.',
-          iconName: 'FiLayers',
-          features: ['React 19 Concurrent API Specs', 'Dynamic Code Splitting Layouts', 'State Architecture Design'],
-          priorityOrder: 10,
-        },
-      ]);
-    }
+    await seedIfEmpty(Project, 'projects', PROJECTS);
+    await seedIfEmpty(Skill, 'skills', SKILLS);
+    await seedIfEmpty(Experience, 'experiences', EXPERIENCES);
+    await seedIfEmpty(Education, 'education', EDUCATION);
+    await seedIfEmpty(Certification, 'certifications', CERTIFICATIONS);
+    await seedIfEmpty(Achievement, 'interests', INTERESTS);
+    await seedIfEmpty(Service, 'focus areas', FOCUS_AREAS);
   } catch (error) {
     console.error('[Seed Error]:', error.message);
   }
+};
+
+// Removes all existing portfolio content (including old placeholder data) and seeds fresh.
+export const reseedAllData = async () => {
+  const models = [Project, Skill, Experience, Education, Certification, Achievement, Blog, Testimonial, Service];
+  for (const Model of models) {
+    await Model.deleteMany({});
+  }
+  console.log('[Seed] Cleared existing portfolio content.');
+  await seedInitialData();
 };

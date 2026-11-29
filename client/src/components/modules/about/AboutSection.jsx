@@ -1,90 +1,126 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FiCheckCircle, FiTerminal, FiShield, FiCpu, FiCode } from 'react-icons/fi';
+import React, { useState } from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { FadeIn } from '../../animations/FadeIn';
+import { PROFILE, FOCUS_AREAS, QUICK_FACTS } from '../../../data/profile';
+
+const PROFILES = [
+  { label: 'GitHub', handle: `@${PROFILE.githubHandle}`, href: PROFILE.github },
+  { label: 'LinkedIn', handle: PROFILE.shortName, href: PROFILE.linkedin },
+  { label: 'HackerRank', handle: 'Software Engineer Intern', href: 'https://www.hackerrank.com' },
+];
 
 export const AboutSection = () => {
-  return (
-    <section id="about" className="py-24 relative overflow-hidden bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Code Terminal Graphic */}
-          <div className="lg:col-span-5">
-            <FadeIn direction="right">
-              <div className="glass-panel rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-                {/* Terminal Header */}
-                <div className="bg-black/40 px-4 py-3 border-b border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                    <span className="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                  </div>
-                  <span className="text-xs font-mono text-secondary flex items-center gap-1.5">
-                    <FiTerminal className="w-3.5 h-3.5" />
-                    architect_profile.ts
-                  </span>
-                </div>
+  const [selectedFocus, setSelectedFocus] = useState(0);
+  const currentFocus = FOCUS_AREAS[selectedFocus];
 
-                {/* Terminal Body */}
-                <div className="p-5 font-mono text-xs text-slate-300 space-y-3 bg-black/60 leading-relaxed overflow-x-auto">
-                  <p><span className="text-purple-400">interface</span> <span className="text-amber-300">StaffEngineer</span> &#123;</p>
-                  <p className="pl-4"><span className="text-indigo-400">name</span>: <span className="text-emerald-300">'Venkat Reddy'</span>,</p>
-                  <p className="pl-4"><span className="text-indigo-400">role</span>: <span className="text-emerald-300">'Senior Staff UI Architect'</span>,</p>
-                  <p className="pl-4"><span className="text-indigo-400">specialization</span>: [</p>
-                  <p className="pl-8 text-emerald-300">'React 19 Core & Design Systems',</p>
-                  <p className="pl-8 text-emerald-300">'GSAP & Lenis Motion Engines',</p>
-                  <p className="pl-8 text-emerald-300">'Node.js Microservices & MongoDB',</p>
-                  <p className="pl-8 text-emerald-300">'Core Web Vitals & LCP Optimization'</p>
-                  <p className="pl-4">],</p>
-                  <p className="pl-4"><span className="text-indigo-400">codePhilosophy</span>: <span className="text-emerald-300">'Zero Bloat • Type Safety • Pixel Perfection'</span>,</p>
-                  <p>&#125;</p>
-                  <p className="pt-2 text-slate-500">// Execution output: Ready for deployment</p>
+  return (
+    <section id="about" className="py-20 sm:py-24 border-b border-hairline">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+        <FadeIn>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono-code uppercase tracking-widest text-signal">
+                03 // About &amp; Approach
+              </span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+                Engineering with <span className="font-editorial font-normal text-signal">clarity &amp; curiosity</span>.
+              </h2>
+            </div>
+          </div>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-7 surface-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-8 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-hatch opacity-60 pointer-events-none rounded-bl-3xl" />
+
+            <div className="space-y-4 relative">
+              <span className="inline-block px-2.5 py-1 chamfer-card surface-muted text-[11px] font-mono-code text-signal uppercase">
+                Profile Brief
+              </span>
+              <p className="text-base sm:text-lg text-ink leading-relaxed font-medium">
+                {PROFILE.about}
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-hairline">
+              <div className="flex flex-wrap gap-2">
+                {FOCUS_AREAS.map((area, idx) => (
+                  <button
+                    key={area.title}
+                    type="button"
+                    onClick={() => setSelectedFocus(idx)}
+                    className={`px-3.5 py-2 chamfer-card text-xs font-mono-code transition-all ${selectedFocus === idx
+                      ? 'bg-signal font-semibold'
+                      : 'surface-muted text-muted hover:text-ink'
+                      }`}
+                  >
+                    0{idx + 1} · {area.title}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-xl surface-muted space-y-3 border-l-4" style={{ borderLeftColor: 'var(--lime)' }}>
+                <p className="text-sm text-ink leading-relaxed">
+                  {currentFocus.description}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {currentFocus.features.map((feat) => (
+                    <span
+                      key={feat}
+                      className="px-2.5 py-1 rounded-md surface-card text-[11px] font-mono-code text-muted"
+                    >
+                      {feat}
+                    </span>
+                  ))}
                 </div>
               </div>
-            </FadeIn>
+            </div>
           </div>
 
-          {/* Right Column: Bio & Core Values */}
-          <div className="lg:col-span-7 space-y-6">
-            <FadeIn direction="left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-bold uppercase tracking-wider text-indigo-400">
-                <FiCode className="w-4 h-4" />
-                <span>About & Architectural Philosophy</span>
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="chamfer-card p-6 sm:p-7 bg-signal shadow-xl relative overflow-hidden">
+              <div className="text-[11px] font-mono-code uppercase tracking-widest opacity-85 mb-4 flex items-center justify-between">
+                <span>Snapshot</span>
+                <span>◆ 2024–2028</span>
               </div>
-            </FadeIn>
-
-            <FadeIn direction="left" delay={0.1}>
-              <h2 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-primary tracking-tight leading-tight">
-                Bridging Visual Artistry with <span className="gradient-text">Rigorous Systems Engineering</span>.
-              </h2>
-            </FadeIn>
-
-            <FadeIn direction="left" delay={0.2}>
-              <p className="text-secondary leading-relaxed text-base sm:text-lg font-normal">
-                I specialize in building zero-compromise digital experiences. With over 8 years of engineering leadership, I craft modular frontend architectures with React 19, GSAP, and TailwindCSS alongside resilient Node.js / MongoDB backends that scale effortlessly under heavy load.
-              </p>
-            </FadeIn>
-
-            {/* Feature Checklist */}
-            <FadeIn direction="left" delay={0.3}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="flex items-start gap-3 glass-panel p-4 rounded-xl">
-                  <FiCpu className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-heading font-bold text-sm text-primary">Scalable Architecture</h4>
-                    <p className="text-xs text-secondary mt-0.5">Clean service separation, decoupled states, and component reusability.</p>
+              <div className="grid grid-cols-2 gap-4">
+                {QUICK_FACTS.map((fact) => (
+                  <div key={fact.label} className="space-y-0.5 p-2.5 rounded-xl bg-black/10">
+                    <div className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                      {fact.value}
+                    </div>
+                    <div className="text-xs opacity-95 leading-snug">
+                      {fact.label}
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3 glass-panel p-4 rounded-xl">
-                  <FiShield className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-heading font-bold text-sm text-primary">Type-Safe & Tested</h4>
-                    <p className="text-xs text-secondary mt-0.5">Rigorous error handling, schema validation, and security best practices.</p>
-                  </div>
-                </div>
+                ))}
               </div>
-            </FadeIn>
+            </div>
+
+            <div className="surface-interactive rounded-2xl p-6 flex-1 flex flex-col justify-between">
+              <div className="text-[11px] font-mono-code uppercase tracking-widest text-subtle mb-3">
+                Profiles &amp; Links
+              </div>
+              <div className="divide-y border-hairline" style={{ borderColor: 'var(--border-hairline)' }}>
+                {PROFILES.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="py-3 flex items-center justify-between group"
+                  >
+                    <span className="font-display font-bold text-sm text-ink group-hover:text-signal transition-colors">
+                      {item.label}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono-code text-muted group-hover:text-ink">
+                      {item.handle}
+                      <FiArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

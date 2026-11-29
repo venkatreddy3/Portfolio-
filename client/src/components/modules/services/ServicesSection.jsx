@@ -1,27 +1,14 @@
 import React from 'react';
 import { FiLayers, FiCpu, FiMonitor, FiArrowRight } from 'react-icons/fi';
 import { FadeIn } from '../../animations/FadeIn';
+import { FOCUS_AREAS } from '../../../data/profile';
 
-const SERVICES_DATA = [
-  {
-    title: 'Frontend Architecture Consulting',
-    description: 'Structure complex web apps using React 19, custom design tokens, micro-frontend orchestration, and decoupled stores.',
-    icon: <FiLayers className="w-5 h-5 text-indigo-400" />,
-    features: ['React 19 Concurrent API Specs', 'Dynamic Code Splitting Layouts', 'State Architecture Design'],
-  },
-  {
-    title: 'Core Performance Audit',
-    description: 'Maximize Web Vitals scores (LCP, FID/INP). Optimize payload sizes, code-splitting chunks, and rendering latency.',
-    icon: <FiCpu className="w-5 h-5 text-pink-400" />,
-    features: ['Payload size reductions', 'Composite Layer adjustments', 'Database query projections'],
-  },
-  {
-    title: 'Tailored Web Engineering',
-    description: 'Custom bespoke platforms integrating advanced GSAP ScrollTrigger pipelines, Lenis scrolling, and 3D canvas meshes.',
-    icon: <FiMonitor className="w-5 h-5 text-amber-400" />,
-    features: ['GSAP synchronized timelines', 'Frictionless responsive design', 'Accessible UI component design'],
-  },
+const SERVICE_ICONS = [
+  <FiLayers className="w-5 h-5 text-indigo-400" />,
+  <FiCpu className="w-5 h-5 text-pink-400" />,
+  <FiMonitor className="w-5 h-5 text-amber-400" />,
 ];
+const SERVICES_DATA = FOCUS_AREAS.map((item, idx) => ({ ...item, icon: SERVICE_ICONS[idx % SERVICE_ICONS.length] }));
 
 export const ServicesSection = () => {
   return (
@@ -32,12 +19,12 @@ export const ServicesSection = () => {
           <FadeIn>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider text-emerald-400">
               <FiCpu className="w-4 h-4" />
-              <span>Architectural Offerings</span>
+              <span>Focus Areas</span>
             </div>
           </FadeIn>
           <FadeIn delay={0.1}>
             <h2 className="font-heading font-black text-3xl sm:text-5xl text-primary tracking-tight">
-              Consulting & <span className="gradient-text">Engineering Services</span>.
+              What I <span className="gradient-text">Work On</span>.
             </h2>
           </FadeIn>
         </div>
@@ -78,7 +65,7 @@ export const ServicesSection = () => {
                   href="#contact"
                   className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 hover:bg-indigo-500 hover:text-white border border-white/10 hover:border-indigo-600 text-xs font-bold uppercase tracking-wider transition-all"
                 >
-                  <span>Book Consultation</span>
+                  <span>Get in Touch</span>
                   <FiArrowRight className="w-4 h-4" />
                 </a>
               </div>

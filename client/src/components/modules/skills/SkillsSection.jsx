@@ -1,78 +1,93 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { FiCpu, FiCode, FiDatabase, FiServer, FiLayers } from 'react-icons/fi';
 import { fetchSkills } from '../../../services/api';
 import { FadeIn } from '../../animations/FadeIn';
 
+const CORNER_SHAPES = [
+  'rounded-bl-full bg-[var(--accent)]/20',
+  'rounded-bl-2xl bg-hatch',
+  'rounded-bl-full bg-[var(--lime)]/20',
+];
+
 export const SkillsSection = () => {
   const [skills, setSkills] = useState([]);
+  const [activeGroup, setActiveGroup] = useState('All');
 
   useEffect(() => {
     fetchSkills().then(setSkills);
   }, []);
 
-  // Group skills by category
   const categories = Array.from(new Set(skills.map((s) => s.category)));
+  const visibleCategories =
+    activeGroup === 'All' ? categories : categories.filter((c) => c === activeGroup);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-secondary/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+    <section id="skills" className="py-20 sm:py-24 border-b border-hairline">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-xs font-bold uppercase tracking-wider text-pink-400">
-              <FiCpu className="w-4 h-4" />
-              <span>Technical Competencies & Stack</span>
+            <div className="space-y-2">
+              <span className="text-xs font-mono-code uppercase tracking-widest text-signal">
+                05 // Toolkit
+              </span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+                Skills &amp; <span className="font-editorial font-normal text-signal">Capabilities</span>
+              </h2>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-primary tracking-tight">
-              Architectural <span className="gradient-text">Skill Matrix</span>.
-            </h2>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <p className="text-secondary text-base sm:text-lg">
-              Mastery across modern web engineering domains from frontend reactive UI design to distributed cloud microservices.
-            </p>
+            <div className="flex flex-wrap gap-2">
+              {['All', ...categories].map((cat) => {
+                const active = activeGroup === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveGroup(cat)}
+                    className={`px-3 py-1.5 chamfer-card text-xs font-mono-code transition-all ${active
+                      ? 'bg-signal font-semibold'
+                      : 'surface-card text-muted hover:text-ink'
+                      }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </FadeIn>
         </div>
 
-        {/* Skill Category Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {categories.map((category, catIndex) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visibleCategories.map((category, idx) => {
             const categorySkills = skills.filter((s) => s.category === category);
+            const originalIdx = categories.indexOf(category);
             return (
-              <FadeIn key={category} delay={catIndex * 0.1}>
-                <div className="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 border border-white/10">
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                    <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                      <FiCode className="w-5 h-5" />
+              <FadeIn key={category} delay={0.05 * idx}>
+                <div className="surface-interactive rounded-2xl p-6 h-full flex flex-col justify-between gap-5 relative overflow-hidden">
+                  <div
+                    className={`absolute top-0 right-0 w-16 h-16 pointer-events-none ${CORNER_SHAPES[originalIdx % CORNER_SHAPES.length]
+                      }`}
+                  />
+
+                  <div className="flex items-start justify-between gap-3 relative">
+                    <div className="space-y-1">
+                      <span className="text-[11px] font-mono-code text-signal font-semibold">
+                        0{originalIdx + 1} // {categorySkills.length} ITEMS
+                      </span>
+                      <h3 className="font-display font-bold text-lg text-ink">
+                        {category}
+                      </h3>
                     </div>
-                    <h3 className="font-heading font-extrabold text-xl text-primary">
-                      {category}
-                    </h3>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2 relative">
                     {categorySkills.map((skill) => (
-                      <div key={skill._id || skill.name} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs font-semibold">
-                          <span className="text-primary">{skill.name}</span>
-                          <span className="text-indigo-400 font-mono">{skill.proficiency}%</span>
-                        </div>
-                        {/* Progress Gauge */}
-                        <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden p-0.5 border border-white/10">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.proficiency}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, ease: 'easeOut' }}
-                            className="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full"
-                          />
-                        </div>
-                      </div>
+                      <span
+                        key={skill._id || skill.name}
+                        className="px-3 py-1.5 rounded-lg surface-muted text-xs font-mono-code text-ink hover:border-[var(--accent)] transition-colors"
+                      >
+                        {skill.name}
+                      </span>
                     ))}
                   </div>
                 </div>

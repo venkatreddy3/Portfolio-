@@ -10,12 +10,24 @@ const skillSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Frontend', 'Backend', 'Database', 'DevOps & Tools', 'Architecture & Design'],
+      enum: [
+        'Frontend',
+        'Backend',
+        'Database',
+        'DevOps & Tools',
+        'Architecture & Design',
+        'Programming',
+        'Data & ML',
+        'Frameworks & Tools',
+        'Web Technologies',
+        'Core Concepts',
+        'Soft Skills',
+      ],
       index: true,
     },
     iconName: {
       type: String,
-      required: true,
+      default: '',
     },
     proficiency: {
       type: Number,

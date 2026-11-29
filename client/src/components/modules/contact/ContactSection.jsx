@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { motion } from 'framer-motion';
-import { FiMail, FiSend, FiCheckCircle, FiUser, FiMessageSquare, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiMail, FiMapPin, FiSend, FiCheck, FiCopy, FiCheckCircle } from 'react-icons/fi';
 import { submitContact } from '../../../services/api';
 import { FadeIn } from '../../animations/FadeIn';
+import { PROFILE } from '../../../data/profile';
 
 export const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -15,6 +16,15 @@ export const ContactSection = () => {
     reset,
     formState: { errors },
   } = useForm();
+
+  const handleCopyEmail = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(PROFILE.email).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    }
+  };
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
@@ -25,178 +35,169 @@ export const ContactSection = () => {
         setSubmitStatus({ type: 'success', message: res.message });
         reset();
       } else {
-        setSubmitStatus({ type: 'error', message: res.message || 'Submission failed' });
+        setSubmitStatus({ type: 'error', message: res.message || 'Could not open email client.' });
       }
-    } catch (err) {
-      setSubmitStatus({ type: 'error', message: 'Network error. Please try again.' });
+    } catch {
+      setSubmitStatus({ type: 'error', message: 'Something went wrong. Please email directly.' });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-secondary/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+    <section id="contact" className="py-20 sm:py-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-5 space-y-6">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-bold uppercase tracking-wider text-indigo-400">
-              <FiMail className="w-4 h-4" />
-              <span>Get In Touch</span>
+            <div className="space-y-3">
+              <span className="text-xs font-mono-code uppercase tracking-widest text-signal">
+                10 // Contact
+              </span>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight leading-tight">
+                Let's build something <span className="font-editorial font-normal text-signal">useful</span>.
+              </h2>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">
+                Open to internships, full-time roles, and project work in AI/ML, Data Analytics, Salesforce, or Web/App development. Reach out by email or use the form.
+              </p>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-primary tracking-tight">
-              Let's Build Something <span className="gradient-text">Extraordinary</span>.
-            </h2>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <p className="text-secondary text-base sm:text-lg">
-              Have a project requirement, architecture audit, or senior contract role? Send a message directly to my mailbox.
-            </p>
-          </FadeIn>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto items-start">
-          {/* Left Column: Direct Info Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <FadeIn direction="right">
-              <div className="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 border border-white/10">
-                <h3 className="font-heading font-extrabold text-2xl text-primary">
-                  Contact Coordinates
-                </h3>
-
-                <div className="space-y-4 text-sm">
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                      <FiMail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-secondary uppercase tracking-wider">Email Address</div>
-                      <a href="mailto:contact@venkatreddy.dev" className="text-primary hover:text-indigo-400 font-medium transition-colors">
-                        contact@venkatreddy.dev
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                      <FiMapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-secondary uppercase tracking-wider">Location</div>
-                      <div className="text-primary font-medium">San Francisco, CA / Remote Worldwide</div>
-                    </div>
-                  </div>
+            <div className="surface-card rounded-2xl p-5 space-y-4">
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-mono-code text-subtle uppercase tracking-wider">
+                  Direct Email
                 </div>
-              </div>
-            </FadeIn>
-          </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <FadeIn direction="left">
-              <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 shadow-2xl">
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                  {/* Name Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
-                      <FiUser className="w-3.5 h-3.5 text-indigo-400" />
-                      Your Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Sarah Jenkins"
-                      {...register('name', { required: 'Name is required' })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-primary placeholder:text-secondary/50 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm"
-                    />
-                    {errors.name && <p className="text-xs text-rose-400">{errors.name.message}</p>}
-                  </div>
-
-                  {/* Email Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
-                      <FiMail className="w-3.5 h-3.5 text-purple-400" />
-                      Your Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="e.g. sarah@company.com"
-                      {...register('email', {
-                        required: 'Email is required',
-                        pattern: { value: /^\S+@\S+$/i, message: 'Invalid email format' },
-                      })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-primary placeholder:text-secondary/50 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm"
-                    />
-                    {errors.email && <p className="text-xs text-rose-400">{errors.email.message}</p>}
-                  </div>
-
-                  {/* Subject Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
-                      <FiMessageSquare className="w-3.5 h-3.5 text-pink-400" />
-                      Subject *
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Senior Frontend Architecture Project"
-                      {...register('subject', { required: 'Subject is required' })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-primary placeholder:text-secondary/50 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm"
-                    />
-                    {errors.subject && <p className="text-xs text-rose-400">{errors.subject.message}</p>}
-                  </div>
-
-                  {/* Message Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-secondary">
-                      Project Details & Specs *
-                    </label>
-                    <textarea
-                      rows={5}
-                      placeholder="Describe your project, timeline, and goals..."
-                      {...register('message', { required: 'Message is required' })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-primary placeholder:text-secondary/50 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-sm resize-none"
-                    />
-                    {errors.message && <p className="text-xs text-rose-400">{errors.message.message}</p>}
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] disabled:opacity-50"
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-signal transition-colors break-all"
                   >
-                    {isSubmitting ? (
-                      <span>Dispatching Message...</span>
+                    <FiMail className="w-4 h-4 text-signal shrink-0" />
+                    {PROFILE.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg surface-muted text-xs font-mono-code text-muted hover:text-ink transition-colors shrink-0"
+                  >
+                    {copied ? (
+                      <>
+                        <FiCheck className="w-3.5 h-3.5 text-signal" />
+                        <span>Copied</span>
+                      </>
                     ) : (
                       <>
-                        <span>Send Transmission</span>
-                        <FiSend className="w-4 h-4" />
+                        <FiCopy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
                       </>
                     )}
                   </button>
-
-                  {/* Submission Status Toast */}
-                  {submitStatus && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`p-4 rounded-xl text-xs font-semibold flex items-center gap-2 ${
-                        submitStatus.type === 'success'
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                          : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                      }`}
-                    >
-                      <FiCheckCircle className="w-4 h-4 shrink-0" />
-                      <span>{submitStatus.message}</span>
-                    </motion.div>
-                  )}
-                </form>
+                </div>
               </div>
-            </FadeIn>
-          </div>
+
+              <div className="pt-3 border-t border-hairline space-y-1">
+                <div className="text-[11px] font-mono-code text-subtle uppercase tracking-wider">
+                  Location
+                </div>
+                <div className="inline-flex items-center gap-2 text-sm text-ink">
+                  <FiMapPin className="w-4 h-4 text-signal shrink-0" />
+                  <span>{PROFILE.location}</span>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        <div className="lg:col-span-7">
+          <FadeIn delay={0.12}>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono-code text-muted uppercase">
+                    Name *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    {...register('name', { required: 'Name is required' })}
+                    className="w-full px-4 py-3 rounded-xl surface-muted text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  />
+                  {errors.name && (
+                    <p className="text-xs text-[var(--accent)]">{errors.name.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-mono-code text-muted uppercase">
+                    Email *
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="you@example.com"
+                    {...register('email', {
+                      required: 'Email is required',
+                      pattern: { value: /^\S+@\S+$/i, message: 'Invalid email format' },
+                    })}
+                    className="w-full px-4 py-3 rounded-xl surface-muted text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  />
+                  {errors.email && (
+                    <p className="text-xs text-[var(--accent)]">{errors.email.message}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-mono-code text-muted uppercase">
+                  Subject *
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Data Analyst Internship"
+                  {...register('subject', { required: 'Subject is required' })}
+                  className="w-full px-4 py-3 rounded-xl surface-muted text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-[var(--accent)] transition-colors"
+                />
+                {errors.subject && (
+                  <p className="text-xs text-[var(--accent)]">{errors.subject.message}</p>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-mono-code text-muted uppercase">
+                  Message *
+                </label>
+                <textarea
+                  rows={4}
+                  placeholder="Share details about the opportunity or project..."
+                  {...register('message', { required: 'Message is required' })}
+                  className="w-full px-4 py-3 rounded-xl surface-muted text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
+                />
+                {errors.message && (
+                  <p className="text-xs text-[var(--accent)]">{errors.message.message}</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-signal text-sm font-semibold transition-all disabled:opacity-50"
+              >
+                <span>{isSubmitting ? 'Opening email...' : 'Send Message'}</span>
+                <FiSend className="w-4 h-4" />
+              </button>
+
+              {submitStatus && (
+                <div className="p-3.5 rounded-xl surface-muted border border-[var(--accent)] text-xs font-medium text-ink flex items-center gap-2">
+                  <FiCheckCircle className="w-4 h-4 text-signal shrink-0" />
+                  <span>{submitStatus.message}</span>
+                </div>
+              )}
+            </form>
+          </FadeIn>
         </div>
       </div>
     </section>

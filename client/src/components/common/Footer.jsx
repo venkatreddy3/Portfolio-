@@ -1,92 +1,63 @@
 import React from 'react';
-import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiHeart } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi';
+import { PROFILE } from '../../data/profile';
 
 export const Footer = () => {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
   return (
-    <footer className="border-t border-white/10 bg-secondary/50 pt-16 pb-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Brand & Status */}
-          <div className="md:col-span-2 space-y-4">
-            <h3 className="font-heading font-extrabold text-2xl text-primary tracking-tight">
-              Venkat Reddy
-            </h3>
-            <p className="text-sm text-secondary max-w-md leading-relaxed">
-              Senior Staff Software Engineer & UI/UX Architect crafting high-performance, scalable web platforms, interactive GSAP graphics, and resilient distributed node backend systems.
-            </p>
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span>Available for Architecture Consulting & Senior Contracts</span>
+    <footer className="border-t border-hairline pt-14 pb-10 surface-muted border-x-0 border-b-0">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2">
+            <div className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-ink">
+              VENKAT <span className="font-editorial font-normal text-signal">REDDY</span>
             </div>
-          </div>
-
-          {/* Column 2: Quick Links */}
-          <div className="space-y-3">
-            <h4 className="font-heading font-bold text-sm text-primary uppercase tracking-wider">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#about" className="hover:text-indigo-400 transition-colors">About Me</a></li>
-              <li><a href="#projects" className="hover:text-indigo-400 transition-colors">Featured Projects</a></li>
-              <li><a href="#skills" className="hover:text-indigo-400 transition-colors">Tech Architecture</a></li>
-              <li><a href="#experience" className="hover:text-indigo-400 transition-colors">Work History</a></li>
-              <li><a href="#contact" className="hover:text-indigo-400 transition-colors">Contact Direct</a></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Tech Stack & Social */}
-          <div className="space-y-3">
-            <h4 className="font-heading font-bold text-sm text-primary uppercase tracking-wider">
-              Connect & Code
-            </h4>
-            <div className="flex items-center gap-3">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 rounded-xl glass-panel text-secondary hover:text-primary hover:border-indigo-500/50 transition-all hover:scale-110"
-                aria-label="GitHub"
-              >
-                <FiGithub className="w-5 h-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 rounded-xl glass-panel text-secondary hover:text-primary hover:border-indigo-500/50 transition-all hover:scale-110"
-                aria-label="LinkedIn"
-              >
-                <FiLinkedin className="w-5 h-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noreferrer"
-                className="p-3 rounded-xl glass-panel text-secondary hover:text-primary hover:border-indigo-500/50 transition-all hover:scale-110"
-                aria-label="Twitter"
-              >
-                <FiTwitter className="w-5 h-5" />
-              </a>
-              <a
-                href="mailto:contact@venkatreddy.dev"
-                className="p-3 rounded-xl glass-panel text-secondary hover:text-primary hover:border-indigo-500/50 transition-all hover:scale-110"
-                aria-label="Email"
-              >
-                <FiMail className="w-5 h-5" />
-              </a>
-            </div>
-            <p className="text-xs text-secondary pt-2">
-              Stack: React 19 • Vite • Node.js • Express • MongoDB • GSAP • Lenis
+            <p className="text-xs font-mono-code text-muted">
+              {PROFILE.headline} · {PROFILE.location}
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl surface-card text-xs font-mono-code text-ink hover:border-[var(--accent)] transition-colors"
+          >
+            <span>Back to top</span>
+            <FiArrowUp className="w-3.5 h-3.5 text-signal" />
+          </button>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-secondary gap-4">
-          <p>© {new Date().getFullYear()} Venkat Reddy. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            Architected with <FiHeart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> for Maximum Web Vitals Performance
-          </p>
+        <div className="pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+          <p>© {new Date().getFullYear()} {PROFILE.name}</p>
+
+          <div className="flex items-center gap-5 font-mono-code">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            >
+              <FiGithub className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            >
+              <FiLinkedin className="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+            >
+              <FiMail className="w-3.5 h-3.5" />
+              <span>Email</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

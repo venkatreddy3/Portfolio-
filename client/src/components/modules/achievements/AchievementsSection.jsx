@@ -1,69 +1,39 @@
 import React from 'react';
-import { FiAward, FiStar, FiTrendingUp } from 'react-icons/fi';
 import { FadeIn } from '../../animations/FadeIn';
-
-const ACHIEVEMENTS_DATA = [
-  {
-    title: 'Top 1% Global Engineering Rank',
-    details: 'Ranked in the top percentiles of HackerRank, Leetcode, and competitive metrics for system design.',
-    icon: <FiStar className="w-5 h-5 text-amber-400" />,
-    badge: 'Global Scale',
-  },
-  {
-    title: 'Winner - Next.js Global Hackathon',
-    details: 'Led team of 3 to construct dynamic low-latency canvas dashboards using React Server Components.',
-    icon: <FiAward className="w-5 h-5 text-indigo-400" />,
-    badge: '1st Place',
-  },
-  {
-    title: '30+ Core React Contributions',
-    details: 'Active open-source contributor helping optimize React 19 core render reconciler packages.',
-    icon: <FiTrendingUp className="w-5 h-5 text-pink-400" />,
-    badge: 'OSS Core',
-  },
-];
+import { INTERESTS } from '../../../data/profile';
 
 export const AchievementsSection = () => {
   return (
-    <section id="achievements" className="py-24 relative overflow-hidden bg-secondary/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-bold uppercase tracking-wider text-purple-400">
-              <FiAward className="w-4 h-4" />
-              <span>Milestones & Recognition</span>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-primary tracking-tight">
-              Engineering <span className="gradient-text">Milestones</span>.
+    <section id="interests" className="py-20 sm:py-24 border-b border-hairline">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <FadeIn>
+          <div className="space-y-2">
+            <span className="text-xs font-mono-code uppercase tracking-widest text-signal">
+              08 // Curiosity
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+              Areas of <span className="font-editorial font-normal text-signal">Interest</span>
             </h2>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
 
-        {/* Achievements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {ACHIEVEMENTS_DATA.map((ach, idx) => (
-            <FadeIn key={idx} delay={idx * 0.1}>
-              <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 glass-panel-hover flex flex-col justify-between h-full space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                      {ach.icon}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full">
-                      {ach.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-extrabold text-xl text-primary">
-                      {ach.title}
-                    </h3>
-                    <p className="text-sm text-secondary leading-relaxed mt-2">
-                      {ach.details}
-                    </p>
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {INTERESTS.map((item, idx) => (
+            <FadeIn key={idx} delay={0.05 * idx}>
+              <div className="surface-interactive rounded-2xl p-6 h-full flex flex-col justify-between gap-4 relative overflow-hidden">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-1 chamfer-card surface-muted font-display font-extrabold text-xl text-signal">
+                    0{idx + 1}
+                  </span>
+                  <span className="w-2.5 h-2.5 rotate-45 bg-[var(--lime)]" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-bold text-lg text-ink leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed">
+                    {item.details}
+                  </p>
                 </div>
               </div>
             </FadeIn>

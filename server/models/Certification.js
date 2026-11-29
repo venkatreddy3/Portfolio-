@@ -14,7 +14,7 @@ const certificationSchema = new mongoose.Schema(
     },
     date: {
       type: String,
-      required: true,
+      default: '',
     },
     verifyUrl: {
       type: String,
