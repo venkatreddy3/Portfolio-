@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export const useThemeStore = create((set) => ({
-  theme: localStorage.getItem('portfolio_theme') || 'dark',
+  theme: localStorage.getItem('portfolio_theme') || 'light',
   toggleTheme: () =>
     set((state) => {
       const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
